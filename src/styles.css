@@ -1,0 +1,472 @@
+/* Variables de color (basades en l'original) */
+:root {
+    --primary-color: #4338ca;
+    --bg-color: #f9fafb;
+    --sidebar-bg: #ffffff;
+    --text-color: #1f2937;
+    --border-color: #e5e7eb;
+    --hover-bg: #f3f4f6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Estructura principal */
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Barra lateral */
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.sidebar-nav {
+    flex: 1;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.sidebar-altres {
+    flex: 1;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.nav-btn {
+    background: none;
+    border: none;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 1rem;
+    color: var(--text-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+
+
+.nav-btn:hover {
+    background-color: var(--hover-bg);
+}
+
+.nav-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+}
+
+
+
+.sidebar-footer {
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* Contingut principal */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: hidden;
+}
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+    max-height: calc(100vh - 80px); /* Deixa espai per al padding del main-content */
+    overflow-y: auto;
+    padding-right: 10px; /* Perquè l'scrollbar no enganxi el text */
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+/* Animació simple */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Estils per a la taula */
+.taula-tubs {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.taula-tubs th, .taula-tubs td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.taula-tubs th {
+    background-color: #f3f4f6;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.taula-tubs tr:hover {
+    background-color: #f9fafb;
+}
+/* Botons */
+.btn-primari, .btn-secundari {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.btn-primari {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primari:hover { background-color: #3730a3; }
+
+.btn-secundari {
+    background-color: #e5e7eb;
+    color: var(--text-color);
+}
+
+.btn-secundari:hover { background-color: #d1d5db; }
+
+.btn-perill {
+    background-color: #ef4444;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.btn-perill:hover { background-color: #dc2626; }
+
+/* Diàleg (Finestra emergent) */
+dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 400px;
+    margin: auto; /* Per centrar-lo */
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input, .form-group select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+.filtres-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.filtres-container select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    flex: 1;
+    background-color: white;
+}
+/* Selector de paleta */
+.selector-paleta {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: white;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Graella de la paleta */
+.graella-paleta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+/* Targeta de tub a la paleta */
+.targeta-paleta {
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+    position: relative;
+    transition: transform 0.2s;
+    border: 1px solid var(--border-color);
+}
+
+.targeta-paleta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.targeta-paleta .imatge-principal {
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.targeta-paleta h4 {
+    font-size: 1rem;
+    margin: 5px 0;
+    color: var(--text-color);
+}
+
+.targeta-paleta .marca-text {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 10px;
+}
+
+.targeta-paleta .posicio-badge {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background-color: var(--primary-color);
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.targeta-paleta .btn-eliminar-paleta {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.targeta-paleta .btn-eliminar-paleta:hover {
+    background-color: #dc2626;
+}
+
+/* Estils per la llista de selecció de tubs */
+.tub-seleccio-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.tub-seleccio-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.tub-seleccio-item img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.tub-seleccio-item label {
+    flex: 1;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+/* Botons de reordenar a la targeta */
+.controls-reordenar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-moure {
+    background-color: #e5e7eb;
+    border: none;
+    border-radius: 4px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-moure:hover {
+    background-color: #d1d5db;
+    color: var(--primary-color);
+}
+
+/* Fer que la capçalera de la taula sigui fixa dins del seu contenidor */
+.taula-tubs thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f3f4f6; /* El color que ja tens */
+    z-index: 10;
+    box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenidor de la graella de paletes amb scroll intern */
+.contenidor-graella-paleta {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    padding: 15px 10px 10px 15px; /* <-- Afegim padding a dalt i a l'esquerra */
+    margin-top: 10px;
+}
+
+/* Contenidor de la imatge gran de mescles */
+.contenidor-mescla-gran {
+    margin-top: 20px;
+    text-align: center;
+    max-height: 60vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imatge-mescla-gran {
+    max-width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: none;
+}
+
+/* Tira de mostres amb scroll horitzontal si n'hi ha moltes */
+#tira-mostres-paleta {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    min-height: 80px;
+    align-items: center;
+}
+.form-group textarea {
+    width: 100%;
+    font-family: inherit;
+}
+#dialog-benvinguda {
+    max-height: 90vh;
+}
+
+#benvinguda-contingut {
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 10px;
+}
+
+#benvinguda-contingut img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.sidebar-header {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-header img {
+    max-width: 80px;
+    height: auto;
+}
+/*.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-header h2 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}*/
