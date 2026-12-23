@@ -1,0 +1,47 @@
+name: Build macOS and iOS
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:  # Permet executar-lo manualment des de la pestanya Actions
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install dependencies
+        run: npm install
+      - name: Build macOS app
+        run: npm run tauri build
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-app
+          path: src-tauri/target/release/bundle/dmg/*.dmg
+
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios, x86_64-apple-ios, aarch64-apple-ios-sim
+      - name: Install dependencies
+        run: npm install
+      - name: Install CocoaPods
+        run: brew install cocoapods
+      - name: Build iOS app (simulator)
+        run: npm run tauri ios build -- --target aarch64-sim
+      - name: Upload iOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-app
+          path: src-tauri/gen/apple/build/arm64-sim/*.app
