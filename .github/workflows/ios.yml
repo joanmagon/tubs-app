@@ -1,29 +1,11 @@
-name: Build macOS and iOS
+name: Build iOS
 
 on:
   push:
     branches: [ main ]
-  workflow_dispatch:  # Permet executar-lo manualment des de la pestanya Actions
+  workflow_dispatch:
 
 jobs:
-  build-macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Install dependencies
-        run: npm install
-      - name: Build macOS app
-        run: npm run tauri build
-      - name: Upload macOS artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: macos-app
-          path: src-tauri/target/release/bundle/dmg/*.dmg
-
   build-ios:
     runs-on: macos-latest
     steps:
